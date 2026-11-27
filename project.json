@@ -1,0 +1,17 @@
+{
+    "$schema": "https://raw.githubusercontent.com/escapepz/pzstudio/refs/heads/42.20.0/pzstudio.schema.json",
+    "workshop": {
+        "title": "ApocalipseBR_BPLib",
+        "visibility": "unlisted",
+        "tags": [
+            "Build 42"
+        ]
+    },
+    "mods": {
+        "apocalipsebr_bplib": {
+            "name": "ApocalipseBR_BPLib",
+            "description": ""
+        }
+    },
+    "excludes": []
+}
