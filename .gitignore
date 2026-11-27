@@ -4,6 +4,7 @@
 .tmp
 .template-mod
 .template-language
+__pycache__/
 
 luac.out
 

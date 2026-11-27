@@ -1,1 +1,4 @@
 VERSION = 1,
+
+option ApocalipseBR_BPLib.DebugLogDispatchedWork
+{type = boolean, default = true, page = ApocalipseBR_BPLib, translation = ApocalipseBR_BPLib_DebugLogDispatchedWork,}

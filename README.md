@@ -1,0 +1,28 @@
+# ApocalipseBR_BPLib
+
+A Project Zomboid Build 42 library for deferring opted-in commands, spreading Lua work across updates, and coalescing replaceable state.
+
+Add `\apocalipsebr_bplib` to your mod's dependencies in `mod.info`. Enable the library on the server and clients that load the integration. Import it with `require "ApocalipseBR_BPLib"`.
+
+| Helper | Use |
+| --- | --- |
+| `Commands.onClientCommand`, `Commands.onServerCommand` | Queue the selected receiving handler in delivery order. Existing vanilla and mod listeners keep their registrations. |
+| `Jobs.defer` | Run a function during a scheduler update. |
+| `Jobs.start` | Process one resumable batch per scheduler update. |
+| `Jobs.yielding` | Process small units in a library-managed coroutine that yields between units. |
+| `Coalesce.latest` | Keep the latest pending publication per key, with a default 1,000 ms window. |
+
+Bind jobs to a mod with `Jobs.forMod(modId)` and pass the same mod ID when registering commands or coalescing updates. Each mod has an ordered queue with a 1 ms and eight-entry share per update. The scheduler rotates mods under a global 2 ms target and 64-entry limit. A yielding job keeps its place at the head. A single Lua step or native game call can exceed its time budget. Integrations opt in explicitly.
+
+## Development
+
+```powershell
+python -m pip install -r tests/requirements.txt
+python -m unittest discover -s tests -v
+pzstudio build
+```
+
+The tests use mocked game events with Lua 5.1. PZ Studio packages the mod using your configured Workshop output.
+
+- [Integration guide and API](.docs/features/scheduling.md)
+- [Documentation index](.docs/AGENTS.md)

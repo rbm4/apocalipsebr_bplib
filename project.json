@@ -1,16 +1,19 @@
 {
     "$schema": "https://raw.githubusercontent.com/escapepz/pzstudio/refs/heads/42.20.0/pzstudio.schema.json",
     "workshop": {
-        "title": "ApocalipseBR_BPLib",
-        "visibility": "unlisted",
+        "title": "apocalipsebr_bplib",
+        "id":3846898968,
+        "visibility": "public",
         "tags": [
             "Build 42"
         ]
     },
     "mods": {
         "apocalipsebr_bplib": {
-            "name": "ApocalipseBR_BPLib",
-            "description": ""
+            "name": "Apocalipse [BR] Best Practices Lib",
+            "description": "A library for project zomboid mods that establishes Shared helpers for deferred commands, tick-budgeted Lua jobs, and coalesced updates.",
+            "poster": "poster.png",
+            "icon": "icon.png"
         }
     },
     "excludes": []

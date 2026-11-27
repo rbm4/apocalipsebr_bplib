@@ -1,3 +1,50 @@
-[h1]project-name[/h1]
+[h1]Apocalipse [BR] Best Practices Library[/h1]
 
-Mod under development...
+Add [b]apocalipsebr_bplib[/b] as a dependency in your mod's [code]mod.info[/code] and enable it wherever your integration runs. This example shows a client requesting work, the server validating and processing it in bounded pieces across updates, then coalescing a ModData transmission when the job finishes.
+
+[code]
+-- Client: request the server-side rebuild.
+sendClientCommand("my-mod", "rebuild", { area = "north" })
+[/code]
+
+[code]
+-- Server: load the library and bind work to your Workshop mod ID.
+local BPLib = require "ApocalipseBR_BPLib"
+local OWNER = "my-mod-id"
+local Jobs = BPLib.Jobs.forMod(OWNER)
+
+-- Register this handler once. It runs on the server for the client's request.
+BPLib.Commands.onClientCommand("my-mod", "rebuild", function(module, command, player, args)
+    -- Validate permissions and payload, then resolve work on the server.
+    local state = { items = getAuthorizedWork(player, args), index = 1 }
+
+    -- Jobs.start resumes this step on later scheduler updates until it returns true.
+    local ticket, reason = Jobs.start(function(state, overBudget)
+        local processed = 0
+        while state.index <= #state.items and processed < 16 do
+            processOne(state.items[state.index])
+            state.index = state.index + 1
+            processed = processed + 1
+            -- Stop at a safe boundary when this update has used its time budget.
+            if overBudget() then break end
+        end
+
+        if state.index <= #state.items then return false end -- Continue next update.
+
+        -- Replace pending sends for this key; transmit the final state after 500 ms.
+        local syncTicket, syncReason = BPLib.Coalesce.latest(
+            "my-mod:state", function()
+                -- Called on the server when the coalesced publication is due.
+                ModData.transmit("my-mod:state")
+            end, 500, OWNER)
+        if not syncTicket then
+            print("[my-mod] Could not queue state update: " .. tostring(syncReason))
+        end
+        return true
+    end, state)
+
+    if not ticket then
+        print("[my-mod] Could not queue rebuild: " .. tostring(reason))
+    end
+end, OWNER)
+[/code]
