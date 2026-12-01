@@ -11,6 +11,7 @@ Use lowercase kebab-case filenames and links relative to the documentation file.
 ## Features
 
 - [Command deferral, tick jobs and coalescing](features/scheduling.md)
+- [Fixed-width hex codec](features/hex-codec.md)
 
 ## Reports
 
