@@ -41,3 +41,4 @@ GameTime = { getServerTimeMills = function()
 end }
 messages = {}
 function print(message) messages[#messages + 1] = message end
+SandboxVars = { ApocalipseBR_BPLib = { DebugLogDispatchedWork = false } }

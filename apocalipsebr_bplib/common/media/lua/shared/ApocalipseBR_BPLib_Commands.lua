@@ -71,7 +71,7 @@ local function enqueue(route, handler, args)
         end
         if not ok then error(done, 0) end
         return done
-    end, route.owner)
+    end, route.owner, route.source)
     if ticket then
         route.pending = route.pending + 1
         route.accepted = route.accepted + 1
@@ -116,7 +116,7 @@ local function hasEntries(map)
     return false
 end
 
-local function register(routes, event, receive, module, command, handler, owner, resumable)
+local function register(routes, event, receive, source, module, command, handler, owner, resumable)
     assert(type(module) == "string" and module ~= "", "expected a command module")
     assert(type(command) == "string" and command ~= "", "expected a command name")
     assert(type(handler) == "function", "expected a command handler")
@@ -131,6 +131,7 @@ local function register(routes, event, receive, module, command, handler, owner,
 
     local route = {
         active = true, handler = handler, owner = owner, resumable = resumable,
+        source = source .. " " .. module .. "." .. command,
         pending = 0, accepted = 0, rejected = 0, skipped = 0,
     }
     group[command] = route
@@ -151,19 +152,19 @@ local function register(routes, event, receive, module, command, handler, owner,
 end
 
 function Commands.onClientCommand(module, command, handler, owner)
-    return register(clientRoutes, Events.OnClientCommand, receiveClientCommand, module, command, handler, owner)
+    return register(clientRoutes, Events.OnClientCommand, receiveClientCommand, "OnClientCommand", module, command, handler, owner)
 end
 
 function Commands.onServerCommand(module, command, handler, owner)
-    return register(serverRoutes, Events.OnServerCommand, receiveServerCommand, module, command, handler, owner)
+    return register(serverRoutes, Events.OnServerCommand, receiveServerCommand, "OnServerCommand", module, command, handler, owner)
 end
 
 function Commands.onClientCommandJob(module, command, handler, owner)
-    return register(clientRoutes, Events.OnClientCommand, receiveClientCommand, module, command, handler, owner, true)
+    return register(clientRoutes, Events.OnClientCommand, receiveClientCommand, "OnClientCommand", module, command, handler, owner, true)
 end
 
 function Commands.onServerCommandJob(module, command, handler, owner)
-    return register(serverRoutes, Events.OnServerCommand, receiveServerCommand, module, command, handler, owner, true)
+    return register(serverRoutes, Events.OnServerCommand, receiveServerCommand, "OnServerCommand", module, command, handler, owner, true)
 end
 
 return Commands

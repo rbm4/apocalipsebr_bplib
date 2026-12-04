@@ -1,5 +1,5 @@
 {
     "Sandbox_ApocalipseBR_BPLib": "ApocalipseBR BPLib",
     "Sandbox_ApocalipseBR_BPLib_DebugLogDispatchedWork": "Log dispatched work",
-    "Sandbox_ApocalipseBR_BPLib_DebugLogDispatchedWork_tooltip": "When enabled, logs each BPLib work item when it first runs. A job that yields and resumes is logged only once. Enabled by default."
+    "Sandbox_ApocalipseBR_BPLib_DebugLogDispatchedWork_tooltip": "When enabled, logs a summary every 20 seconds when BPLib starts work. The summary shows counts by owning mod and dispatch source. A job that yields and resumes is counted once. Enabled by default."
 }

@@ -24,15 +24,17 @@ assert(head.next == nil and cancelled.next == nil and last.next == nil and #Even
 a.defer(function()
     note("budget")
     assert(not BPLib.Jobs.checkpoint())
+    wallMs = wallMs + 19
+    assert(not BPLib.Jobs.checkpoint(), "a lane can use the remaining shared time")
     wallMs = wallMs + 1
-    assert(BPLib.Jobs.checkpoint(), "the checkpoint uses the running mod's deadline")
+    assert(BPLib.Jobs.checkpoint(), "the checkpoint stops at the shared 20 ms deadline")
 end)
 a.defer(note, "next")
-b.defer(note, "within-global-budget")
+b.defer(note, "other-lane")
 tick()
-expect("step1,other,step2,last,budget,within-global-budget")
+expect("step1,other,step2,last,budget")
 tick()
-expect("step1,other,step2,last,budget,within-global-budget,next")
+expect("step1,other,step2,last,budget,other-lane,next")
 assert(not BPLib.Jobs.checkpoint(), "outside a scheduled step there is no active deadline")
 
 -- Commands with a different protocol namespace still share the owner's lane.

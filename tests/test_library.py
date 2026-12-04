@@ -37,5 +37,9 @@ class LibraryTests(unittest.TestCase):
         self.run_fixture("lanes.lua")
 
 
+    def test_dispatch_logs(self):
+        self.run_fixture("dispatch-logs.lua")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -10,7 +10,7 @@ local function defer(owner, callback, ...)
     return Scheduler.enqueue(function()
         callback(unpack(args, 1, count))
         return true
-    end, owner)
+    end, owner, "Jobs.defer")
 end
 
 local function start(owner, step, state)
@@ -19,7 +19,7 @@ local function start(owner, step, state)
         local done = step(state, Scheduler.overBudget)
         assert(type(done) == "boolean", "a job step must return true (done) or false (pending)")
         return done
-    end, owner)
+    end, owner, "Jobs.start")
 end
 
 function Jobs.yieldingStep(step, state)
@@ -52,7 +52,7 @@ function Jobs.yieldingStep(step, state)
 end
 
 local function yielding(owner, step, state)
-    return Scheduler.enqueue(Jobs.yieldingStep(step, state), owner)
+    return Scheduler.enqueue(Jobs.yieldingStep(step, state), owner, "Jobs.yielding")
 end
 
 function Jobs.defer(callback, ...) return defer(nil, callback, ...) end
@@ -71,5 +71,6 @@ end
 Jobs.cancel = Scheduler.cancel
 -- A resumable command can use this at a safe boundary and return its next step.
 Jobs.checkpoint = Scheduler.overBudget
+Jobs.setTickBudget = Scheduler.setTickBudget
 return Jobs
 

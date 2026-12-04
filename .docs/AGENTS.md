@@ -17,3 +17,5 @@ Use lowercase kebab-case filenames and links relative to the documentation file.
 
 - [2026-11-27 Initial scheduler validation](reports/2026-11-27-initial-scheduler-validation.md) records the clock and event source checks, Kahlua probe, and staging build.
 - [2026-11-27 Per-mod lane validation](reports/2026-11-27-mod-lanes-validation.md) records FIFO, fairness, Kahlua and integrated staging checks.
+- [2026-12-02 Dispatch summary validation](reports/2026-12-02-dispatch-summary-validation.md) records the 20-second window and scheduler lifecycle checks.
+- [2026-12-03 Shared tick budget validation](reports/2026-12-03-tick-budget-validation.md) covers the configurable deadline and lifecycle reset.

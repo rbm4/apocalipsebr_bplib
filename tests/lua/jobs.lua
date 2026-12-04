@@ -28,7 +28,7 @@ assert(wallReads == 0 and serverReads > 0, "use the server clock in server mode"
 -- A long job can overrun the soft deadline, but later jobs wait for the next update.
 Jobs.defer(function()
     append("slow")
-    serverMs = serverMs + 9
+    serverMs = serverMs + 21
 end)
 Jobs.defer(append, "after")
 tick()
@@ -48,7 +48,7 @@ assert(units == 140 and work.status == "done")
 
 units = 0
 Jobs.yielding(function()
-    if units == 0 then serverMs = serverMs + 3 end
+    if units == 0 then serverMs = serverMs + 20 end
     units = units + 1
     return units == 40
 end)
@@ -89,3 +89,28 @@ assert(clock.nowMs() == 100)
 wallMs = wallMs + 10
 assert(clock.nowMs() == 110, "a backward clock adjustment should not stall elapsed time")
 
+server = true
+fire("OnInitGlobalModData")
+Jobs.setTickBudget(5)
+assert(not pcall(Jobs.setTickBudget, 0) and not pcall(Jobs.setTickBudget, 101))
+local otherLane = Jobs.forMod("test-budget")
+local first = Jobs.defer(function()
+    serverMs = serverMs + 4
+    assert(not Jobs.checkpoint())
+    serverMs = serverMs + 1
+    assert(Jobs.checkpoint())
+end)
+local delayed = otherLane.defer(function() end)
+tick()
+assert(first.status == "done" and delayed.status == "pending", "the configured deadline applies across lanes")
+tick()
+assert(delayed.status == "done")
+
+fire("OnInitGlobalModData")
+local resetProbe = Jobs.defer(function()
+    serverMs = serverMs + 5
+    assert(not Jobs.checkpoint(), "a new world restores the default budget")
+end)
+local atDefault = otherLane.defer(function() end)
+tick()
+assert(resetProbe.status == "done" and atDefault.status == "done")
