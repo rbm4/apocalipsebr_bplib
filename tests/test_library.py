@@ -37,6 +37,9 @@ class LibraryTests(unittest.TestCase):
         self.run_fixture("lanes.lua")
 
 
+    def test_debug_tools(self):
+        self.run_fixture("debug-tools.lua")
+
     def test_dispatch_logs(self):
         self.run_fixture("dispatch-logs.lua")
 
